@@ -8,12 +8,13 @@ RUN sh scripts/wasm-pack-locked.sh --target web \
     && rm -rf target /usr/local/cargo/registry/cache
 
 # 2단계: rhwp-studio 웹 프론트엔드 빌드
-FROM node:20-alpine AS web-builder
+FROM node:22-alpine AS web-builder
 WORKDIR /app
 
 COPY --from=wasm-builder /app/pkg /app/pkg
 COPY src/rhwp-shared /app/rhwp-shared
 COPY src/npm /app/npm
+COPY src/assets /app/assets
 COPY src/rhwp-studio/package*.json /app/rhwp-studio/
 
 WORKDIR /app/rhwp-studio
