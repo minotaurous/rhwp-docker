@@ -16,6 +16,7 @@ COPY src/rhwp-shared /app/rhwp-shared
 COPY src/npm /app/npm
 COPY src/assets /app/assets
 COPY src/vendor /app/vendor
+COPY src/src /app/src
 COPY src/rhwp-studio/package*.json /app/rhwp-studio/
 
 WORKDIR /app/rhwp-studio
