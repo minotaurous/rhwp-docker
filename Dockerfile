@@ -19,9 +19,11 @@ COPY src/vendor /app/vendor
 COPY src/rhwp-studio/package*.json /app/rhwp-studio/
 
 WORKDIR /app/rhwp-studio
-RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+RUN (npm ci --no-audit --no-fund || npm install --no-audit --no-fund) \
+    && npm install --no-save --no-audit --no-fund fast-deep-equal json-schema-traverse uri-js
 
 COPY src/rhwp-studio/ /app/rhwp-studio/
+ENV NODE_PATH=/app/rhwp-studio/node_modules:/app/vendor/npm
 RUN npm run build && rm -rf node_modules ~/.npm
 
 # 3단계: 가벼운 Nginx 웹 서버에 결과물만 복사
