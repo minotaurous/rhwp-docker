@@ -19,7 +19,7 @@ COPY src/vendor /app/vendor
 COPY src/rhwp-studio/package*.json /app/rhwp-studio/
 
 WORKDIR /app/rhwp-studio
-RUN npm ci --no-audit --no-fund
+RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 
 COPY src/rhwp-studio/ /app/rhwp-studio/
 RUN npm run build && rm -rf node_modules ~/.npm
