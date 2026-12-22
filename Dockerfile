@@ -9,10 +9,12 @@ RUN sh scripts/wasm-pack-locked.sh --target web \
 
 # 2단계: rhwp-studio 웹 프론트엔드 빌드
 FROM node:20-alpine AS web-builder
-WORKDIR /app
-COPY --from=wasm-builder /app /app
 WORKDIR /app/rhwp-studio
-RUN (npm ci || npm install) && npm run build
+COPY --from=wasm-builder /app/pkg /app/pkg
+COPY src/rhwp-studio/package*.json ./
+RUN (npm ci || npm install) --no-audit --no-fund
+COPY src/rhwp-studio/ ./
+RUN npm run build && rm -rf node_modules ~/.npm
 
 # 3단계: 가벼운 Nginx 웹 서버에 결과물만 복사
 FROM nginx:alpine
